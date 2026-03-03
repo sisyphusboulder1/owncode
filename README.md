@@ -13,20 +13,33 @@ A 100% free, locally-running AI agent similar to Claude Code, built from scratch
 
 ## Setup
 
-1. **Install Ollama**: Download from [ollama.com](https://ollama.com) and pull a model:
-   ```bash
-   ollama run llama3.1
-   ```
-2. **Setup Python Environment**:
+1. **Setup Python Environment**:
    ```bash
    python -m venv venv
    # On Windows:
-   .\venv\Scripts\Activate.ps1
+   .\venv\Scripts\activate.bat
    # On Mac/Linux:
    source venv/bin/activate
    
    pip install -r requirements.txt
    ```
+
+2. **Configure your LLM**:
+
+   **Option A: Local Ollama (100% Free & Private)**
+   Download from [ollama.com](https://ollama.com) and pull a model:
+   ```bash
+   ollama run llama3.1
+   ```
+
+   **Option B: Cloud Providers (Groq, Gemini, OpenAI)**
+   Create a `.env` file in the root directory based on `.env.example`:
+   ```env
+   GROQ_API_KEY="your_api_key_here"
+   # Or GEMINI_API_KEY="..."
+   # Or OPENAI_API_KEY="..."
+   ```
+   The agent will automatically detect the key and switch providers.
 
 ## Usage
 

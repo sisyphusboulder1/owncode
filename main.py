@@ -17,13 +17,18 @@ style = Style.from_dict({
 
 def main():
     console.print("[bold green]Welcome to your Custom AI Agent![/bold green]")
-    console.print("Running locally via Ollama. Type 'exit' or 'quit' to end.\n")
-
-    # Initialize the client and agent
-    # By default, it uses localhost:11434/v1 and model 'llama3.1'
+    
     try:
         client = LLMClient()
         agent = Agent(llm_client=client, tools=SYSTEM_TOOLS)
+        
+        provider_info = client.get_provider_info()
+        console.print(f"[bold cyan]{provider_info}[/bold cyan]")
+        if client.provider == "ollama":
+            console.print("Running locally. Type 'exit' or 'quit' to end.\n")
+        else:
+            console.print("Running via Cloud API. Type 'exit' or 'quit' to end.\n")
+            
     except Exception as e:
         console.print(f"[bold red]Failed to initialize agent:[/bold red] {e}")
         return
